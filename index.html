@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinical Research with AI — A Guided Roadmap for Physicians</title>
+<meta name="description" content="An interactive, step-by-step guide teaching physicians how to take a clinical observation to a published paper — case report or original research — with a confirmed AI platform for every stage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#10306B;
+  --navy-deep:#0A1F47;
+  --navy-soft:#1C4390;
+  --paper:#F5F2EA;
+  --paper-card:#FDFCF8;
+  --ink:#1D2433;
+  --ink-soft:#4B5468;
+  --teal:#0E7C7B;
+  --teal-soft:#E3F0EF;
+  --amber:#C98A2D;
+  --amber-soft:#F7EDDA;
+  --line:#DCD6C8;
+  --danger:#9C3B2E;
+  --radius:14px;
+  --maxw:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:"Public Sans",system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:16px;
+}
+.mono{font-family:"IBM Plex Mono",monospace}
+a{color:var(--navy);text-decoration-color:rgba(16,48,107,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--navy)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+
+/* ---------- Hero ---------- */
+header.hero{
+  background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 62%,var(--navy-soft) 100%);
+  color:#F2EFE6;
+  padding:56px 24px 120px;
+  position:relative;
+  overflow:hidden;
+}
+header.hero::after{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 620px 320px at 85% 8%,rgba(201,138,45,.16),transparent 60%),
+    radial-gradient(ellipse 480px 280px at 8% 96%,rgba(14,124,123,.20),transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:1}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:#D9C79A;margin-bottom:18px;display:flex;align-items:center;gap:12px;
+}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--amber);display:inline-block}
+h1.display{
+  font-family:"Fraunces",serif;
+  font-weight:600;
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.08;
+  letter-spacing:-.01em;
+  max-width:820px;
+}
+h1.display em{font-style:italic;color:#E8C77F}
+.hero-sub{
+  margin-top:20px;max-width:640px;font-size:17px;color:#C9D3E8;line-height:1.65;
+}
+.hero-meta{
+  margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#9FB2D6;
+  display:flex;flex-wrap:wrap;gap:8px 22px;
+}
+.hero-meta span::before{content:"— ";color:var(--amber)}
+
+/* ---------- Path toggle ---------- */
+.path-panel{
+  max-width:var(--maxw);margin:-72px auto 0;padding:0 24px;position:relative;z-index:2;
+}
+.path-card{
+  background:var(--paper-card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 22px 44px -22px rgba(10,31,71,.35);
+  padding:26px 28px;
+}
+.path-card h2{
+  font-family:"Fraunces",serif;font-size:20px;font-weight:600;margin-bottom:6px;
+}
+.path-card p.lead{color:var(--ink-soft);font-size:14.5px;max-width:640px}
+.path-toggle{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;
+}
+.path-btn{
+  text-align:left;cursor:pointer;
+  border:2px solid var(--line);border-radius:12px;
+  background:#fff;padding:16px 18px;
+  font-family:inherit;font-size:15px;
+  transition:border-color .18s,background .18s,transform .12s;
+}
+.path-btn:hover{transform:translateY(-1px)}
+.path-btn .pb-type{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:4px;
+}
+.path-btn .pb-name{font-weight:700;font-size:16.5px;display:block}
+.path-btn .pb-desc{color:var(--ink-soft);font-size:13.5px;display:block;margin-top:4px}
+.path-btn[aria-pressed="true"]{
+  border-color:var(--navy);background:linear-gradient(180deg,#fff, #EFF3FB);
+}
+.path-btn[aria-pressed="true"] .pb-type{color:var(--teal)}
+.path-note{
+  margin-top:14px;font-size:13.5px;color:var(--ink-soft);
+  border-left:3px solid var(--amber);padding-left:12px;
+}
+
+/* ---------- Layout: rail + content ---------- */
+.shell{
+  max-width:var(--maxw);margin:44px auto 0;padding:0 24px 80px;
+  display:grid;grid-template-columns:288px 1fr;gap:44px;align-items:start;
+}
+nav.rail{
+  position:sticky;top:22px;
+}
+.rail-title{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;
+}
+.rail-list{list-style:none;position:relative}
+.rail-list::before{ /* continuous reference track */
+  content:"";position:absolute;left:-14px;top:0;bottom:0;width:5px;border-radius:99px;
+  background:linear-gradient(180deg,transparent 0 var(--track-start,10%),var(--amber) var(--track-start,10%) 100%);
+  opacity:.85;
+}
+.rail-item{margin-bottom:6px}
+.rail-link{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);
+  border:1px solid transparent;font-size:14px;line-height:1.35;
+  transition:background .15s,border-color .15s;
+}
+.rail-link:hover{background:#EFEBDF}
+.rail-link.active{background:#fff;border-color:var(--line);box-shadow:0 6px 14px -10px rgba(10,31,71,.4)}
+.rail-num{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+  min-width:30px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--navy);color:#F2EFE6;margin-top:1px;
+}
+.rail-item.skipped .rail-link{opacity:.38;text-decoration:line-through}
+.rail-item.skipped .rail-num{background:#8B93A6}
+.rail-item.continuous .rail-num{background:var(--amber)}
+.rail-name{font-weight:600}
+.rail-tool{display:block;font-size:12px;color:var(--ink-soft);font-weight:400;margin-top:1px}
+.rail-legend{
+  margin-top:18px;font-size:12.5px;color:var(--ink-soft);display:flex;gap:8px;align-items:flex-start;
+}
+.rail-legend .dot{width:10px;height:10px;border-radius:3px;background:var(--amber);flex:none;margin-top:5px}
+
+/* ---------- Sections ---------- */
+main{min-width:0}
+section.step{
+  background:var(--paper-card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:34px 36px;
+  margin-bottom:34px;
+  scroll-margin-top:20px;
+  position:relative;
+}
+section.step.continuous-track{border-left:6px solid var(--amber)}
+section.step.is-skipped{display:none}
+.step-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:8px}
+.step-badge{
+  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;
+  background:var(--navy);color:#F2EFE6;border-radius:9px;
+  padding:7px 12px;white-space:nowrap;margin-top:6px;
+}
+.continuous-track .step-badge{background:var(--amber);color:#2C1E05}
+h2.step-title{
+  font-family:"Fraunces",serif;font-weight:600;
+  font-size:clamp(24px,3vw,31px);line-height:1.15;
+}
+.step-kicker{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:5px;
+}
+.step-summary{color:var(--ink-soft);font-size:15.5px;max-width:720px;margin:6px 0 22px}
+
+.grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:start}
+
+h3.block-title{
+  font-family:"Fraunces",serif;font-size:18px;font-weight:600;margin:22px 0 10px;
+}
+h3.block-title:first-child{margin-top:0}
+.step ul.checklist{list-style:none;margin:8px 0 4px}
+.step ul.checklist li{
+  position:relative;padding-left:30px;margin-bottom:9px;font-size:15px;
+}
+.step ul.checklist li::before{
+  content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:5px;
+  border:2px solid var(--navy);background:#fff;
+}
+.step ul.checklist li::after{
+  content:"✓";position:absolute;left:3px;top:1px;font-size:12px;font-weight:700;color:var(--teal);
+  opacity:0;transition:opacity .15s;
+}
+.step ul.checklist li.done::after{opacity:1}
+.step ul.checklist li.done{color:var(--ink-soft)}
+.step ul.checklist li{cursor:pointer;user-select:none}
+.step ul.checklist li:hover::before{border-color:var(--teal)}
+
+.plain-list{list-style:none;margin:6px 0}
+.plain-list li{position:relative;padding-left:20px;margin-bottom:8px;font-size:15px}
+.plain-list li::before{content:"–";position:absolute;left:2px;color:var(--amber);font-weight:700}
+
+/* ---------- Platform cards ---------- */
+.platform-stack{display:flex;flex-direction:column;gap:14px}
+.platform-card{
+  border:1px solid var(--line);border-radius:12px;background:#fff;
+  padding:16px 18px;
+}
+.platform-card.primary{border-color:var(--navy);box-shadow:0 10px 20px -16px rgba(16,48,107,.5)}
+.pc-role{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  display:inline-block;padding:3px 8px;border-radius:6px;margin-bottom:8px;
+}
+.pc-role.primary{background:var(--navy);color:#F2EFE6}
+.pc-role.secondary{background:var(--teal-soft);color:var(--teal)}
+.pc-role.free{background:#EFEBDF;color:var(--ink-soft)}
+.pc-role.continuous{background:var(--amber-soft);color:#7A5312}
+.pc-role.excluded{background:#F5E4E0;color:var(--danger)}
+.pc-name{font-family:"Fraunces",serif;font-size:18px;font-weight:600}
+.pc-desc{font-size:13.8px;color:var(--ink-soft);margin-top:5px}
+.platform-side-title{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:10px;
+}
+
+/* ---------- Callouts ---------- */
+.callout{
+  border-radius:12px;padding:15px 18px;font-size:14.2px;margin-top:18px;
+}
+.callout strong{font-weight:700}
+.callout.gap{background:var(--teal-soft);border:1px solid #BFDCDA}
+.callout.warn{background:var(--amber-soft);border:1px solid #E8D3A6}
+.callout.rule{background:#EEF1F8;border:1px solid #CBD5EC}
+.callout.fork{background:#fff;border:1.5px dashed var(--navy)}
+.callout .co-label{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  display:block;margin-bottom:5px;color:var(--ink-soft);
+}
+
+/* ---------- Test picker (step 4) ---------- */
+.test-picker{
+  border:1px solid var(--line);border-radius:12px;background:#fff;padding:20px;margin-top:20px;
+}
+.test-picker h4{font-family:"Fraunces",serif;font-size:17px;margin-bottom:4px}
+.test-picker p.tp-sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:14px}
+.tp-options{display:flex;flex-wrap:wrap;gap:8px}
+.tp-btn{
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;cursor:pointer;
+  border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 14px;
+  transition:all .15s;
+}
+.tp-btn:hover{border-color:var(--navy)}
+.tp-btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tp-result{
+  margin-top:14px;border-radius:10px;background:var(--teal-soft);border:1px solid #BFDCDA;
+  padding:14px 16px;font-size:14.5px;display:none;
+}
+.tp-result.show{display:block}
+.tp-result .tr-test{font-family:"Fraunces",serif;font-size:17px;font-weight:600;color:var(--teal)}
+.tp-result .tr-note{margin-top:4px;color:var(--ink-soft);font-size:13.5px}
+.tp-claude{margin-top:10px;font-size:13px;color:var(--ink-soft)}
+.tp-claude code{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;background:#F0EDE4;
+  padding:2px 6px;border-radius:5px;
+}
+
+/* ---------- Tense table (step 6) ---------- */
+table.mini{
+  width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;background:#fff;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;
+}
+table.mini th,table.mini td{padding:9px 13px;text-align:left;border-bottom:1px solid var(--line)}
+table.mini th{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--paper);color:var(--ink-soft);font-weight:600;
+}
+table.mini tr:last-child td{border-bottom:none}
+table.mini td em{color:var(--ink-soft)}
+
+/* ---------- Guardrails & policy ---------- */
+.wide-band{
+  background:var(--navy-deep);color:#E6E9F2;border-radius:var(--radius);
+  padding:36px;margin-bottom:34px;
+}
+.wide-band h2{font-family:"Fraunces",serif;font-size:clamp(23px,3vw,29px);font-weight:600;margin-bottom:6px}
+.wide-band .band-sub{color:#A9B7D4;font-size:15px;max-width:680px;margin-bottom:22px}
+.guard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.guard{
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;padding:17px 19px;
+}
+.guard .g-num{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:12px;letter-spacing:.14em}
+.guard h3{font-family:"Fraunces",serif;font-size:17px;margin:6px 0 5px;font-weight:600}
+.guard p{font-size:13.8px;color:#BFC9DF}
+.policy-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.policy{
+  border-radius:12px;padding:17px 19px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.14);
+}
+.policy.dominant{border-left:4px solid var(--teal)}
+.policy.strict{border-left:4px solid var(--amber)}
+.policy .p-tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9FB2D6}
+.policy h3{font-family:"Fraunces",serif;font-size:17px;margin:6px 0 5px;font-weight:600}
+.policy p{font-size:13.8px;color:#BFC9DF}
+.band-foot{margin-top:18px;font-size:12.5px;color:#8FA0C2;font-family:"IBM Plex Mono",monospace}
+
+/* ---------- Resources ---------- */
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+.res-link{
+  display:block;border:1px solid var(--line);border-radius:11px;background:#fff;
+  padding:13px 16px;text-decoration:none;transition:transform .12s,box-shadow .12s;
+}
+.res-link:hover{transform:translateY(-2px);box-shadow:0 10px 18px -14px rgba(10,31,71,.4)}
+.res-link .r-name{font-weight:700;font-size:14.5px;color:var(--navy)}
+.res-link .r-desc{font-size:12.8px;color:var(--ink-soft);margin-top:2px}
+
+footer.site{
+  max-width:var(--maxw);margin:0 auto;padding:8px 24px 56px;color:var(--ink-soft);font-size:13px;
+}
+footer.site .foot-rule{height:1px;background:var(--line);margin-bottom:18px}
+
+/* ---------- Progress ---------- */
+.progress-pill{
+  position:fixed;right:18px;bottom:18px;z-index:50;
+  background:var(--navy);color:#F2EFE6;border-radius:99px;padding:9px 16px;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+  box-shadow:0 12px 24px -10px rgba(10,31,71,.6);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr;gap:26px}
+  nav.rail{position:static}
+  .rail-list{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .rail-list::before{display:none}
+  .grid-2{grid-template-columns:1fr}
+  .guard-grid,.policy-cols,.res-grid{grid-template-columns:1fr}
+  .path-toggle{grid-template-columns:1fr}
+  section.step{padding:26px 22px}
+  .wide-band{padding:26px 22px}
+}
+</style>
+</head>
+<body>
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Surgical Oncology · Academic Writing</div>
+    <h1 class="display">From a clinical observation to a <em>published paper</em> — guided stage by stage.</h1>
+    <p class="hero-sub">A working roadmap for physicians who want to write and publish. It teaches the method for both case reports and original research, and names one confirmed AI platform to reach for at every stage — from sharpening the question to the final submission portal.</p>
+    <div class="hero-meta">
+      <span>7 stages</span>
+      <span>2 paper paths</span>
+      <span>1 continuous reference track</span>
+      <span>Human author in the loop throughout</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PATH PICKER ============ -->
+<div class="path-panel">
+  <div class="path-card">
+    <h2>Start here — what are you writing?</h2>
+    <p class="lead">The pipeline adapts to your paper type. Pick one and the roadmap below reshapes itself: a case report skips the statistics stage entirely, while original research and reviews run the full sequence.</p>
+    <div class="path-toggle" role="group" aria-label="Choose your paper type">
+      <button class="path-btn" id="pathCase" aria-pressed="false" onclick="setPath('case')">
+        <span class="pb-type">Workflow A</span>
+        <span class="pb-name">Case report / case series</span>
+        <span class="pb-desc">Describes a clinical case or small series. No dataset, no hypothesis test — statistics stage is skipped.</span>
+      </button>
+      <button class="path-btn" id="pathResearch" aria-pressed="true" onclick="setPath('research')">
+        <span class="pb-type">Workflow B</span>
+        <span class="pb-name">Original research / review</span>
+        <span class="pb-desc">Tests a hypothesis against real data, or synthesises a body of literature. Runs all seven stages.</span>
+      </button>
+    </div>
+    <p class="path-note" id="pathNote">Showing the full seven-stage pipeline for original research and reviews. Reference management runs continuously underneath, whichever path you pick.</p>
+  </div>
+</div>
+
+<!-- ============ SHELL: RAIL + MAIN ============ -->
+<div class="shell">
+  <nav class="rail" aria-label="Roadmap stages">
+    <div class="rail-title">The Pipeline</div>
+    <ul class="rail-list" id="railList">
+      <li class="rail-item" data-step="1"><a class="rail-link" href="#step1"><span class="rail-num">01</span><span><span class="rail-name">Hypothesis</span><span class="rail-tool">Claude</span></span></a></li>
+      <li class="rail-item" data-step="2"><a class="rail-link" href="#step2"><span class="rail-num">02</span><span><span class="rail-name">Literature</span><span class="rail-tool">Elicit + Consensus</span></span></a></li>
+      <li class="rail-item continuous" data-step="3"><a class="rail-link" href="#step3"><span class="rail-num">03</span><span><span class="rail-name">Citations</span><span class="rail-tool">Zotero + Paperpal</span></span></a></li>
+      <li class="rail-item" data-step="4"><a class="rail-link" href="#step4"><span class="rail-num">04</span><span><span class="rail-name">Data analysis</span><span class="rail-tool">Claude</span></span></a></li>
+      <li class="rail-item" data-step="5"><a class="rail-link" href="#step5"><span class="rail-num">05</span><span><span class="rail-name">Drafting</span><span class="rail-tool">Claude</span></span></a></li>
+      <li class="rail-item" data-step="6"><a class="rail-link" href="#step6"><span class="rail-num">06</span><span><span class="rail-name">Language</span><span class="rail-tool">Claude + Trinka</span></span></a></li>
+      <li class="rail-item" data-step="7"><a class="rail-link" href="#step7"><span class="rail-num">07</span><span><span class="rail-name">Submission</span><span class="rail-tool">Paperpal</span></span></a></li>
+    </ul>
+    <div class="rail-legend"><span class="dot"></span><span>The amber line is reference management — a continuous track, not a stage. It starts at the literature search and runs to submission.</span></div>
+  </nav>
+
+  <main>
+    <!-- ===== STEP 1 ===== -->
+    <section class="step" id="step1" data-step="1">
+      <div class="step-head">
+        <span class="step-badge">STEP 01</span>
+        <div>
+          <div class="step-kicker">The paper begins in the clinic, not at the keyboard</div>
+          <h2 class="step-title">Hypothesis &amp; research question</h2>
+        </div>
+      </div>
+      <p class="step-summary">Turn a genuine clinical observation into a sharp, testable question. Everything downstream is only as strong as this. If you can't write the whole study as one sentence, the question isn't ready yet.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="block-title">Do this — tick as you go</h3>
+          <ul class="checklist">
+            <li>Start from a real observation in your practice — a recurrence pattern, a technique variation, an outcome discrepancy across cases.</li>
+            <li>Frame it with <strong>PICO</strong>: Population, Intervention/Exposure, Comparator, Outcome. Even a single case report needs a defined "population" — the specific clinical scenario.</li>
+            <li>Run a feasibility check: do you have (or can you obtain) enough cases and data? Is the timeframe realistic? Is ethical / institutional approval feasible?</li>
+            <li>Know the difference: a <em>question</em> is exploratory and open; a <em>hypothesis</em> is specific, testable, falsifiable — a null (H0) and alternative (H1).</li>
+            <li>Do the novelty check — confirm it's genuinely unanswered, or unanswered in <em>your</em> setting (often still very publishable, especially regionally).</li>
+            <li>Write one sentence that captures the whole study. Can't? Sharpen further before moving on.</li>
+          </ul>
+          <div class="callout fork">
+            <span class="co-label">Path fork</span>
+            <strong>Original research</strong> needs both a sharp question <em>and</em> a formal H0/H1 hypothesis. A <strong>case report</strong> needs only a clear clinical question — what gap or lesson the case addresses.
+          </div>
+        </div>
+
+        <aside>
+          <div class="platform-side-title">Confirmed platform</div>
+          <div class="platform-stack">
+            <div class="platform-card primary">
+              <span class="pc-role primary">Primary</span>
+              <div class="pc-name">Claude</div>
+              <div class="pc-desc">Reasoning-driven refinement of a vague observation into a sharp, PICO-structured question. A Project keeps prior drafts and notes across sessions, so the hypothesis stays in context for every later stage.</div>
+            </div>
+            <div class="platform-card">
+              <span class="pc-role secondary">Pair with</span>
+              <div class="pc-name">Consensus / live web search</div>
+              <div class="pc-desc">Confirm the gap isn't already closed in the published literature before you finalise the hypothesis.</div>
+            </div>
+          </div>
+          <div class="callout gap" style="margin-top:16px">
+            <span class="co-label">Why PICO</span>
+            It's the framing clinical journals and systematic reviews expect, and it makes the question directly searchable against the literature in the next stage.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== STEP 2 ===== -->
+    <section class="step" id="step2" data-step="2">
+      <div class="step-head">
+        <span class="step-badge">STEP 02</span>
+        <div>
+          <div class="step-kicker">Find what's known — then state precisely what isn't</div>
+          <h2 class="step-title">Literature search &amp; gap analysis</h2>
+        </div>
+      </div>
+      <p class="step-summary">Two halves: a systematic search, then an honest gap statement. Get this right and Step 3 and your introduction in Step 5 become far easier.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="block-title">Search strategy</h3>
+          <ul class="checklist">
+            <li>Define key concepts, then their synonyms and MeSH terms, combined with Boolean operators (AND / OR / NOT).</li>
+            <li>Search systematically — PubMed/MEDLINE at minimum, plus Embase, Scopus, or Cochrane depending on study type.</li>
+            <li>Set explicit inclusion / exclusion criteria <em>before</em> reading — study type, population, date range, language. Decide the rules before you're tempted to bend them.</li>
+          </ul>
+          <h3 class="block-title">Snowballing &amp; appraisal</h3>
+          <ul class="checklist">
+            <li>Check the reference lists of key papers, and papers that cite them — that catches what a keyword search alone misses.</li>
+            <li>Critically appraise each paper you keep: design strength, sample size, bias risk, relevance, recency.</li>
+          </ul>
+          <div class="callout gap">
+            <span class="co-label">The deliverable</span>
+            Group findings <strong>thematically</strong> by sub-question or variable — not paper by paper. End with a written gap statement: <em>"Existing literature shows X and Y, but does not address Z in [my specific population/context]."</em> This sentence becomes the backbone of your introduction.
+          </div>
+          <div class="callout fork">
+            <span class="co-label">Path fork — review / meta-analysis</span>
+            If you're writing a review or meta-analysis, <strong>this step is your methodology</strong>. You'll also need a PRISMA flow diagram (identification → screening → eligibility → inclusion) and ideally a pre-registered protocol via PROSPERO.
+          </div>
+        </div>
+
+        <aside>
+          <div class="platform-side-title">Confirmed platforms</div>
+          <div class="platform-stack">
+            <div class="platform-card primary">
+              <span class="pc-role primary">Primary</span>
+              <div class="pc-name">Elicit</div>
+              <div class="pc-desc">Screens and extracts comparative data points across up to 1,000 papers at once, with sentence-level citations. Strong for systematic reviews and scoping searches.</div>
+            </div>
+            <div class="platform-card">
+              <span class="pc-role secondary">Secondary</span>
+              <div class="pc-name">Consensus</div>
+              <div class="pc-desc">Fast yes / possibly / no evidence synthesis across 200M+ peer-reviewed papers — a quick confirmation that your gap genuinely holds.</div>
+            </div>
+            <div class="platform-card">
+              <span class="pc-role free">Free alternatives</span>
+              <div class="pc-name">Semantic Scholar &amp; ResearchRabbit</div>
+              <div class="pc-desc">No-cost discovery and citation mapping when budget doesn't allow the primary tools — though neither offers the same automated cross-paper extraction.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== STEP 3 — CONTINUOUS ===== -->
+    <section class="step continuous-track" id="step3" data-step="3">
+      <div class="step-head">
+        <span class="step-badge">TRACK 03</span>
+        <div>
+          <div class="step-kicker">Not a stage — a continuous track under Steps 2 through 7</div>
+          <h2 class="step-title">Reference &amp; citation management</h2>
+        </div>
+      </div>
+      <p class="step-summary">This is the piece most people mis-model as a discrete step. It starts the moment your literature search begins and never stops running until you submit. Build the library once, and every later stage draws from it.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="block-title">The discipline</h3>
+          <ul class="checklist">
+            <li>Start a dedicated library the moment Step 2 begins — log every paper read, kept, or discarded, with a note on <em>why</em>.</li>
+            <li>Tag papers by theme or relevance ("core evidence", "background", "conflicting finding") so retrieval is fast when you draft.</li>
+            <li>Decide the citation style early, based on the target journal family — Vancouver/AMA is standard for most medical journals; confirm per journal.</li>
+            <li>Practise paraphrase discipline — write notes in your own words <em>immediately</em>, so you avoid accidental near-plagiarism when drafting quickly later.</li>
+            <li>Track primary vs. secondary sources — always cite the original study, not a review that cites it, unless the review is genuinely all you read.</li>
+            <li>Keep version control on the manuscript alongside the library — both evolve together through Steps 4–7.</li>
+          </ul>
+          <div class="callout rule">
+            <span class="co-label">The rule that ties it all together</span>
+            Every single citation placed in the manuscript must trace back to this library. No citations invented from memory — this is what keeps you compliant with journal AI policy later.
+          </div>
+        </div>
+
+        <aside>
+          <div class="platform-side-title">Confirmed platforms</div>
+          <div class="platform-stack">
+            <div class="platform-card primary">
+              <span class="pc-role continuous">Runs throughout</span>
+              <div class="pc-name">Zotero</div>
+              <div class="pc-desc">Free, long-term reference management and citation formatting — active from Step 2 onward, growing across the whole project.</div>
+            </div>
+            <div class="platform-card">
+              <span class="pc-role secondary">Activated late</span>
+              <div class="pc-name">Paperpal</div>
+              <div class="pc-desc">Switched on at the final formatting / submission-compliance stage to apply the target journal's exact citation style and run a final reference check.</div>
+            </div>
+          </div>
+          <div class="callout warn" style="margin-top:16px">
+            <span class="co-label">Mental model</span>
+            Zotero <strong>opens</strong> the library at the literature search; Paperpal <strong>finalises</strong> it at submission. Everything in between just adds to it.
+          </div>
+        </aside>
+      </div>
+    </section>
+    <!-- ===== STEP 4 ===== -->
+    <section class="step" id="step4" data-step="4">
+      <div class="step-head">
+        <span class="step-badge">STEP 04</span>
+        <div>
+          <div class="step-kicker">Original research &amp; reviews only — case reports skip this entirely</div>
+          <h2 class="step-title">Statistical &amp; data analysis</h2>
+        </div>
+      </div>
+      <p class="step-summary">A case report describes a clinical case; it doesn't test a hypothesis against a dataset, so it skips this stage. For everything else: define before you extract, clean before you test, and choose tests by the data — never by habit.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="block-title">Design &amp; definitions</h3>
+          <ul class="checklist">
+            <li>Confirm the study design explicitly — retrospective/prospective, case-control, cohort, cross-sectional, or randomized. This decides which reporting checklist applies: <strong>STROBE</strong> for observational, <strong>CONSORT</strong> for trials.</li>
+            <li>Design the data-collection sheet <em>before</em> extracting a single data point — define every variable, its type (categorical, ordinal, continuous), and its exact definition. E.g. "recurrence" — local vs. distant, and the timepoint of assessment.</li>
+            <li>For prospective or comparative studies, consider a sample-size / power calculation upfront — an underpowered study is one of the most common reasons reviewers reject.</li>
+          </ul>
+          <h3 class="block-title">Clean, then choose the test</h3>
+          <ul class="checklist">
+            <li>Clean first — check for missing values, outliers, and coding errors before running anything.</li>
+            <li>Report effect sizes and confidence intervals, not just p-values — reviewers increasingly expect this.</li>
+            <li>Avoid the classic pitfalls: multiple testing without correction, needlessly dichotomizing continuous variables, and selectively reporting only significant results.</li>
+            <li>Decide visualisation upfront — tables for exact numbers reviewers may verify, figures for patterns and trends (like survival curves).</li>
+          </ul>
+
+          <div class="test-picker">
+            <h4>Which statistical test?</h4>
+            <p class="tp-sub">Pick the shape of your comparison — this maps to the standard test. A teaching aid, not a substitute for a statistician.</p>
+            <div class="tp-options" role="group" aria-label="Choose your comparison type">
+              <button class="tp-btn" aria-pressed="false" data-test="cont-normal">2 groups · continuous · normal</button>
+              <button class="tp-btn" aria-pressed="false" data-test="cont-nonnormal">2 groups · continuous · non-normal</button>
+              <button class="tp-btn" aria-pressed="false" data-test="categorical">Categorical outcome</button>
+              <button class="tp-btn" aria-pressed="false" data-test="survival">Time-to-event / survival</button>
+              <button class="tp-btn" aria-pressed="false" data-test="multi">Multiple predictors</button>
+            </div>
+            <div class="tp-result" id="tpResult" role="status" aria-live="polite">
+              <div class="tr-test" id="tpTest"></div>
+              <div class="tr-note" id="tpNote"></div>
+              <div class="tp-claude" id="tpClaude"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="platform-side-title">Confirmed platform</div>
+          <div class="platform-stack">
+            <div class="platform-card primary">
+              <span class="pc-role primary">Primary</span>
+              <div class="pc-name">Claude</div>
+              <div class="pc-desc">Runs Python-based analysis — descriptive stats, t-tests, chi-square, regression, Kaplan-Meier survival — generates plots, and explains results in plain language for co-authors who aren't statisticians.</div>
+            </div>
+            <div class="platform-card">
+              <span class="pc-role free">Occasional spot-check</span>
+              <div class="pc-name">Julius AI (free tier)</div>
+              <div class="pc-desc">Free plan is limited — roughly 5–15 messages/month, no rollover. Treat as an occasional secondary sanity check, not a core paired platform.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== STEP 5 ===== -->
+    <section class="step" id="step5" data-step="5">
+      <div class="step-head">
+        <span class="step-badge">STEP 05</span>
+        <div>
+          <div class="step-kicker">Section by section — the paper takes shape</div>
+          <h2 class="step-title">Drafting the manuscript</h2>
+        </div>
+      </div>
+      <p class="step-summary">Build the paper one section at a time, in the right structure for your paper type. The abstract appears first but is written last, and must match the final manuscript exactly.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="block-title">Title through Methods</h3>
+          <ul class="plain-list">
+            <li><strong>Title</strong> — specific and informative; include the population and key variable; avoid vague titles that could describe a dozen other papers.</li>
+            <li><strong>Abstract</strong> — structured (Background / Methods / Results / Conclusion); written last; no number in it may differ from the results section.</li>
+            <li><strong>Introduction</strong> — funnel structure: broad clinical context → what's known → the specific gap from Step 2 → objective/hypothesis stated explicitly in the final paragraph.</li>
+            <li><strong>Methods</strong> — detailed enough to replicate: design, setting/period, population and eligibility, variables and definitions, statistics, ethical approval statement.</li>
+          </ul>
+          <h3 class="block-title">Results through Ethics</h3>
+          <ul class="plain-list">
+            <li><strong>Results</strong> — strictly factual, no interpretation; order matching Methods; reference tables/figures; report exact numbers, not just "significant".</li>
+            <li><strong>Discussion</strong> — open with the key finding; compare against your Step 2 literature (agree/disagree and why); explain mechanisms/implications; state limitations honestly; conclude tied back to the hypothesis.</li>
+            <li><strong>Ethics / Authorship / COI / Funding</strong> — follow ICMJE authorship criteria; disclose everything, even if the answer is "none".</li>
+          </ul>
+          <div class="callout fork">
+            <span class="co-label">Path fork — case report structure</span>
+            Writing a case report? Follow the <strong>CARE</strong> guidelines instead: patient information, timeline, diagnostic assessment, therapeutic intervention, follow-up, patient perspective, and an informed-consent statement.
+          </div>
+        </div>
+
+        <aside>
+          <div class="platform-side-title">Confirmed platform</div>
+          <div class="platform-stack">
+            <div class="platform-card primary">
+              <span class="pc-role primary">Primary</span>
+              <div class="pc-name">Claude</div>
+              <div class="pc-desc">Full continuity from Steps 1 and 4 — the same hypothesis and results are already in context. Writes in a specialist clinical register and applies IMRaD, CARE, or STROBE structure directly while drafting.</div>
+            </div>
+            <div class="platform-card">
+              <span class="pc-role excluded">Discipline enforced</span>
+              <div class="pc-name">Citation-placeholder integrity</div>
+              <div class="pc-desc">No fabricated references. Every citation traces to a real paper in the Zotero library. Until the real reference is supplied, the draft carries an explicit placeholder like <span class="mono">[CITE: needs source]</span> rather than inventing one.</div>
+            </div>
+          </div>
+          <div class="callout gap" style="margin-top:16px">
+            <span class="co-label">Structure key</span>
+            <strong>IMRaD</strong> — Introduction, Methods, Results, Discussion (original research). <strong>CARE</strong> — case reports. <strong>STROBE</strong> — observational studies.
+          </div>
+        </aside>
+      </div>
+    </section>
+    <!-- ===== STEP 6 ===== -->
+    <section class="step" id="step6" data-step="6">
+      <div class="step-head">
+        <span class="step-badge">STEP 06</span>
+        <div>
+          <div class="step-kicker">Sentence-level discipline across the whole manuscript</div>
+          <h2 class="step-title">Language polishing &amp; editing</h2>
+        </div>
+      </div>
+      <p class="step-summary">The content is settled; now make every sentence earn its place. Consistency, tense, voice, and flow — then read it aloud once, which catches awkward phrasing that silent reading misses.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="block-title">The checklist</h3>
+          <ul class="checklist">
+            <li><strong>Consistency</strong> — same terminology and abbreviations throughout; define at first use, then stick with it.</li>
+            <li><strong>Voice</strong> — passive is traditional in Methods ("specimens were collected"), but many journals now prefer active where it reads naturally; check the target journal's style.</li>
+            <li><strong>Conciseness</strong> — cut redundant phrases; hedge appropriately — "associated with", not "causes", unless it's a trial that establishes causation.</li>
+            <li><strong>Flow</strong> — one clear idea per paragraph with a topic sentence; logical, non-abrupt transitions.</li>
+            <li><strong>Numbers &amp; units</strong> — consistent decimal places, correct SI units, consistent formatting of p-values and confidence intervals.</li>
+            <li><strong>Read it aloud</strong> — or have it read back to you — at least once before Step 7.</li>
+          </ul>
+          <h3 class="block-title">Tense — the quick reference</h3>
+          <table class="mini">
+            <thead><tr><th>Where</th><th>Tense</th></tr></thead>
+            <tbody>
+              <tr><td>Methods &amp; Results</td><td>Past <em>— what was done and found</em></td></tr>
+              <tr><td>Established facts</td><td>Present <em>— "colorectal cancer is…"</em></td></tr>
+              <tr><td>Your own conclusions</td><td>Present</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside>
+          <div class="platform-side-title">Confirmed platforms</div>
+          <div class="platform-stack">
+            <div class="platform-card primary">
+              <span class="pc-role primary">Primary</span>
+              <div class="pc-name">Claude</div>
+              <div class="pc-desc">Rewrites awkward phrasing, tightens sentences, fixes grammar, and holds a specialist clinical register across the <em>full</em> manuscript — not just paragraph by paragraph.</div>
+            </div>
+            <div class="platform-card">
+              <span class="pc-role secondary">Secondary pass</span>
+              <div class="pc-name">Trinka (free tier)</div>
+              <div class="pc-desc">Academic-specific pass on the near-final draft — 5,000 words/month free, trained on scientific and technical writing conventions, and notably strong on privacy.</div>
+            </div>
+          </div>
+          <div class="callout warn" style="margin-top:16px">
+            <span class="co-label">Why privacy matters here</span>
+            Publisher guidance treats unpublished manuscripts as confidential — a relevant consideration when choosing which editing tool sees your draft.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== STEP 7 ===== -->
+    <section class="step" id="step7" data-step="7">
+      <div class="step-head">
+        <span class="step-badge">STEP 07</span>
+        <div>
+          <div class="step-kicker">Choose well, comply exactly, respond respectfully</div>
+          <h2 class="step-title">Submission readiness &amp; compliance</h2>
+        </div>
+      </div>
+      <p class="step-summary">The last stretch. Match the journal to your data honestly, follow the instructions-for-authors line by line, and treat revisions as the norm — not a rejection signal.</p>
+
+      <div class="grid-2">
+        <div>
+          <h3 class="block-title">Before you submit</h3>
+          <ul class="checklist">
+            <li><strong>Journal selection</strong> — match scope, audience, and impact factor realistically against your data's strength; factor in turnaround. Have one realistic primary choice and 1–2 backups so a desk rejection doesn't stall momentum.</li>
+            <li><strong>Author guidelines</strong> — word counts, structured-abstract format, reference limits, figure/table limits, file formats. Ignoring these is a common desk-rejection cause; read them line by line.</li>
+            <li><strong>Cover letter</strong> — brief; state what's novel, confirm it's not under consideration elsewhere, and say why it fits <em>this</em> journal specifically.</li>
+          </ul>
+          <h3 class="block-title">The package &amp; after</h3>
+          <ul class="checklist">
+            <li>Required documents: ethics approval, patient consent (mandatory for identifiable case reports), COI forms, authorship statement, sometimes a graphical abstract.</li>
+            <li>Suggest knowledgeable, non-conflicted reviewers. Follow the portal's exact structure — the title page is often kept separate from the blinded manuscript.</li>
+            <li>Expect revisions — minor or major — as the norm. Respond point by point, respectfully, addressing every comment, even ones you disagree with (explain your reasoning).</li>
+            <li>At proofs: check the typesetting carefully. This is genuinely your last chance to catch errors before the paper is permanent.</li>
+          </ul>
+        </div>
+
+        <aside>
+          <div class="platform-side-title">Confirmed platform</div>
+          <div class="platform-stack">
+            <div class="platform-card primary">
+              <span class="pc-role primary">Primary</span>
+              <div class="pc-name">Paperpal Manuscript Checker</div>
+              <div class="pc-desc">Runs 30+ language and technical checks plus a similarity score against ~99 billion web pages — at no extra cost beyond the existing plan.</div>
+            </div>
+            <div class="platform-card">
+              <span class="pc-role excluded">Deliberately excluded</span>
+              <div class="pc-name">iThenticate</div>
+              <div class="pc-desc">No true free equivalent, but most journals run their own official check in-house during editorial screening — so it's largely redundant spend. Only pay for a one-off check if a target journal explicitly requires a pre-submission similarity report.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== GUARDRAILS + POLICY BAND ===== -->
+    <div class="wide-band">
+      <h2>Standing guardrails &amp; journal AI policy</h2>
+      <p class="band-sub">This workflow lives inside publisher rules. As of 2025–2026, AI adoption in research writing is mainstream — but every major publisher requires a human author fully in the loop and disclosure of AI use. That's exactly why the pipeline leans on AI for reasoning, analysis, and editing rather than autonomous drafting.</p>
+
+      <div class="guard-grid">
+        <div class="guard">
+          <div class="g-num">01</div>
+          <h3>Verify every step</h3>
+          <p>Human oversight at every AI-assisted stage — never submit an AI output unchecked. This is why Claude drafts always get a full editing pass rather than going straight to submission.</p>
+        </div>
+        <div class="guard">
+          <div class="g-num">02</div>
+          <h3>Disclose the tool</h3>
+          <p>Name the tool, version, and purpose per your target journal's specific policy before submitting. Policies vary between publishers — check the exact one.</p>
+        </div>
+        <div class="guard">
+          <div class="g-num">03</div>
+          <h3>Free tiers supplement</h3>
+          <p>Julius, Trinka, Semantic Scholar, and ResearchRabbit support the core platforms — they don't replace them. Treat them as spot-checks.</p>
+        </div>
+        <div class="guard">
+          <div class="g-num">04</div>
+          <h3>Don't over-buy checks</h3>
+          <p>Confirm your specific target journal actually requires a pre-submission iThenticate report before paying for one — most run their own in-house.</p>
+        </div>
+      </div>
+
+      <div class="policy-cols">
+        <div class="policy dominant">
+          <div class="p-tag">Dominant approach</div>
+          <h3>Disclose &amp; remain accountable</h3>
+          <p>Elsevier, Springer Nature, Wiley, Taylor &amp; Francis, and SAGE permit AI use but require a disclosure statement naming the tool, version, and purpose. AI is never listed as an author — COPE is explicit that AI tools cannot take responsibility for submitted work.</p>
+        </div>
+        <div class="policy strict">
+          <div class="p-tag">Stricter outliers</div>
+          <h3>Restrict generated text</h3>
+          <p>Science and other AAAS journals require detailed reporting of tool names, versions, and prompts — early policy treated AI-generated prose as close to misconduct. When in doubt, keep AI to reasoning, analysis, and editing, with your own words on the page.</p>
+        </div>
+      </div>
+      <div class="band-foot">Sources: COPE · Elsevier Generative-AI Policies for Journals (2025) · Elsevier Researcher Survey 2025 (n=3,234, 113 countries) · Nature readership survey via Engineering (2025) · Undark, "Will AI Help or Hinder Scientific Publishing?" (Feb 2026) · Enago &amp; Thesify AI-policy guides (2025–2026).</div>
+    </div>
+
+    <!-- ===== RESOURCES ===== -->
+    <section class="step" id="resources">
+      <div class="step-head">
+        <span class="step-badge">REF</span>
+        <div>
+          <div class="step-kicker">Official guidelines &amp; tools — bookmark as a set</div>
+          <h2 class="step-title">Resources &amp; further reading</h2>
+        </div>
+      </div>
+      <p class="step-summary">Every official guideline named across the roadmap, plus the confirmed platforms. The methodology is tool-agnostic; these are the specific standards and platforms this workflow relies on.</p>
+
+      <h3 class="block-title">Reporting guidelines &amp; registries</h3>
+      <div class="res-grid">
+        <a class="res-link" href="https://www.equator-network.org/reporting-guidelines/strobe/" target="_blank" rel="noopener"><span class="r-name">STROBE ↗</span><span class="r-desc">Observational study reporting checklist (Step 4)</span></a>
+        <a class="res-link" href="https://www.equator-network.org/reporting-guidelines/consort/" target="_blank" rel="noopener"><span class="r-name">CONSORT ↗</span><span class="r-desc">Randomized trial reporting checklist (Step 4)</span></a>
+        <a class="res-link" href="https://www.care-statement.org/" target="_blank" rel="noopener"><span class="r-name">CARE ↗</span><span class="r-desc">Case-report structure &amp; consent (Step 5)</span></a>
+        <a class="res-link" href="https://www.prisma-statement.org/" target="_blank" rel="noopener"><span class="r-name">PRISMA ↗</span><span class="r-desc">Systematic-review &amp; meta-analysis flow diagram (Step 2)</span></a>
+        <a class="res-link" href="https://www.crd.york.ac.uk/prospero/" target="_blank" rel="noopener"><span class="r-name">PROSPERO ↗</span><span class="r-desc">International registry of review protocols (Step 2)</span></a>
+        <a class="res-link" href="https://www.icmje.org/recommendations/" target="_blank" rel="noopener"><span class="r-name">ICMJE ↗</span><span class="r-desc">Authorship criteria &amp; manuscript conduct (Steps 3, 5)</span></a>
+      </div>
+
+      <h3 class="block-title">Databases &amp; framing</h3>
+      <div class="res-grid">
+        <a class="res-link" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener"><span class="r-name">PubMed / MEDLINE ↗</span><span class="r-desc">Primary literature database &amp; MeSH terms (Step 2)</span></a>
+        <a class="res-link" href="https://publicationethics.org/" target="_blank" rel="noopener"><span class="r-name">COPE ↗</span><span class="r-desc">Committee on Publication Ethics — AI &amp; authorship policy</span></a>
+      </div>
+
+      <h3 class="block-title">Confirmed AI &amp; software platforms</h3>
+      <div class="res-grid">
+        <a class="res-link" href="https://claude.ai/" target="_blank" rel="noopener"><span class="r-name">Claude ↗</span><span class="r-desc">Hypothesis · analysis · drafting · editing (Steps 1, 4, 5, 6)</span></a>
+        <a class="res-link" href="https://elicit.com/" target="_blank" rel="noopener"><span class="r-name">Elicit ↗</span><span class="r-desc">Cross-paper literature screening &amp; extraction (Step 2)</span></a>
+        <a class="res-link" href="https://consensus.app/" target="_blank" rel="noopener"><span class="r-name">Consensus ↗</span><span class="r-desc">Evidence synthesis &amp; gap confirmation (Steps 1, 2)</span></a>
+        <a class="res-link" href="https://www.zotero.org/" target="_blank" rel="noopener"><span class="r-name">Zotero ↗</span><span class="r-desc">Continuous reference management (Track 3)</span></a>
+        <a class="res-link" href="https://paperpal.com/" target="_blank" rel="noopener"><span class="r-name">Paperpal ↗</span><span class="r-desc">Citation formatting &amp; submission checks (Track 3, Step 7)</span></a>
+        <a class="res-link" href="https://trinka.ai/" target="_blank" rel="noopener"><span class="r-name">Trinka ↗</span><span class="r-desc">Academic language pass, free tier (Step 6)</span></a>
+        <a class="res-link" href="https://julius.ai/" target="_blank" rel="noopener"><span class="r-name">Julius AI ↗</span><span class="r-desc">Optional stats spot-check, free tier (Step 4)</span></a>
+        <a class="res-link" href="https://www.semanticscholar.org/" target="_blank" rel="noopener"><span class="r-name">Semantic Scholar ↗</span><span class="r-desc">Free discovery alternative (Step 2)</span></a>
+        <a class="res-link" href="https://www.researchrabbit.ai/" target="_blank" rel="noopener"><span class="r-name">ResearchRabbit ↗</span><span class="r-desc">Free citation-mapping alternative (Step 2)</span></a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="progress-pill" id="progressPill" aria-live="polite">Stage 1 of 7</div>
+
+<footer class="site">
+  <div class="foot-rule"></div>
+  <p>A teaching companion for clinical research writing. The methodology is content-focused and adapts to your paper type; the platform assignments follow a finalized internal workflow. Human oversight is required at every AI-assisted step — always disclose AI use per your target journal's policy before submitting.</p>
+</footer>
+
+<script>
+/* ---------- Path switching (case report vs research) ---------- */
+function setPath(path){
+  const isCase = path === 'case';
+  document.getElementById('pathCase').setAttribute('aria-pressed', isCase);
+  document.getElementById('pathResearch').setAttribute('aria-pressed', !isCase);
+
+  // Step 4 (statistics) is skipped for case reports
+  const step4Section = document.querySelector('section.step[data-step="4"]');
+  const step4Rail = document.querySelector('.rail-item[data-step="4"]');
+  step4Section.classList.toggle('is-skipped', isCase);
+  step4Rail.classList.toggle('skipped', isCase);
+
+  const note = document.getElementById('pathNote');
+  if(isCase){
+    note.innerHTML = 'Showing the case-report path. The statistics stage is greyed out and skipped — a case report describes a clinical case rather than testing a hypothesis on a dataset. Reference management still runs continuously underneath.';
+  } else {
+    note.innerHTML = 'Showing the full seven-stage pipeline for original research and reviews. Reference management runs continuously underneath, whichever path you pick.';
+  }
+  updateProgressLabel();
+}
+
+/* ---------- Interactive checklists ---------- */
+document.querySelectorAll('.step ul.checklist li').forEach(li=>{
+  li.setAttribute('role','button');
+  li.setAttribute('tabindex','0');
+  li.setAttribute('aria-pressed','false');
+  const toggle=()=>{ const d=li.classList.toggle('done'); li.setAttribute('aria-pressed', d); };
+  li.addEventListener('click',toggle);
+  li.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
+});
+
+/* ---------- Statistical test picker ---------- */
+const TESTS = {
+  'cont-normal':{test:'Independent t-test',note:'Two independent groups, a continuous outcome that is normally distributed.',claude:'Ask Claude: "Run an independent t-test on these two groups and report the effect size and 95% CI, not just the p-value."'},
+  'cont-nonnormal':{test:'Mann-Whitney U test',note:'Two groups, continuous but non-normal distribution — the non-parametric alternative to the t-test.',claude:'Ask Claude: "The data is skewed — run a Mann-Whitney U test instead and report medians with IQR."'},
+  'categorical':{test:'Chi-square (or Fisher\u2019s exact)',note:'Categorical outcomes. Use Fisher\u2019s exact test when the sample is small or expected cell counts are low.',claude:'Ask Claude: "Build the contingency table and run chi-square; switch to Fisher\u2019s exact if any expected count is under 5."'},
+  'survival':{test:'Kaplan-Meier + log-rank (Cox for adjusted)',note:'Time-to-event data — survival or recurrence-free interval. Use Cox regression when you need an adjusted analysis.',claude:'Ask Claude: "Plot Kaplan-Meier curves by group, run the log-rank test, then fit a Cox model adjusting for the covariates I list."'},
+  'multi':{test:'Multivariable regression',note:'Multiple predictors: logistic regression for a binary outcome, Cox regression for time-to-event.',claude:'Ask Claude: "Fit a multivariable logistic regression and report adjusted odds ratios with 95% CIs and the model diagnostics."'}
+};
+document.querySelectorAll('.tp-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tp-btn').forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    const t=TESTS[btn.dataset.test];
+    document.getElementById('tpTest').textContent=t.test;
+    document.getElementById('tpNote').textContent=t.note;
+    document.getElementById('tpClaude').innerHTML=t.claude.replace(/"([^"]+)"/g,'<code>$1</code>');
+    document.getElementById('tpResult').classList.add('show');
+  });
+});
+
+/* ---------- Scroll-spy on the rail ---------- */
+const sections=[...document.querySelectorAll('section.step[data-step], section.step[id="resources"]')];
+const railLinks=[...document.querySelectorAll('.rail-link')];
+const spy=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const id=en.target.id;
+      railLinks.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+id));
+      updateProgressLabel(en.target.dataset.step);
+    }
+  });
+},{rootMargin:'-45% 0px -45% 0px'});
+sections.forEach(s=>spy.observe(s));
+
+/* ---------- Progress pill ---------- */
+function updateProgressLabel(activeStep){
+  const isCase=document.getElementById('pathCase').getAttribute('aria-pressed')==='true';
+  const total=isCase?6:7;
+  const pill=document.getElementById('progressPill');
+  if(activeStep && !isNaN(activeStep)){
+    let n=parseInt(activeStep,10);
+    if(isCase && n>4) n-=1;       // step 4 skipped in case path
+    if(isCase && parseInt(activeStep,10)===4) { pill.textContent='Skipped for case reports'; return; }
+    pill.textContent='Stage '+n+' of '+total;
+  } else {
+    pill.textContent=(pill.textContent.startsWith('Stage')?pill.textContent:'Stage 1 of '+total);
+  }
+}
+updateProgressLabel('1');
+</script>
+</body>
+</html>
